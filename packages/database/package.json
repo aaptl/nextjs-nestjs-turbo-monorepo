@@ -1,0 +1,26 @@
+{
+  "name": "@database/prisma",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "merge:schema": "node scripts/merge-schema.js",
+    "generate": "npm run merge:schema && prisma generate",
+    "migrate:dev": "npm run merge:schema && prisma migrate dev",
+    "migrate:deploy": "npm run merge:schema && prisma migrate deploy",
+    "migrate:reset": "npm run merge:schema && prisma migrate reset",
+    "studio": "npm run merge:schema && prisma studio",
+    "build": "npm run merge:schema && tsc && prisma generate",
+    "clean": "rm -rf dist node_modules/.prisma"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@prisma/client": "^6.19.0"
+  },
+  "devDependencies": {
+    "prisma": "^6.19.0",
+    "typescript": "^5.6.3"
+  }
+}
+
